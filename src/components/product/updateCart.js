@@ -18,9 +18,7 @@ function calcTotal(quantity , price){
 }
 
 
-
 const updateCart = ( quantity , cartItems , product, inCart=false )=>{
-    
     //determines cart quantity
     let totalQuantity=quantity;
 
@@ -62,7 +60,22 @@ const updateCart = ( quantity , cartItems , product, inCart=false )=>{
         
 }
 
+function deleteFromCart( cartItems, id){
+    const updatedCart = cartItems.cart.filter((item)=> {
+       if(id!=item.id) return item;  
+    })
+
+    const newTotal = updatedCart.reduce((total,item)=>{
+        return total + item.total;
+    },0)
+
+    return {
+        total : newTotal,
+        cart : updatedCart
+    }
+}
 
 
 
-export { updateCart };
+
+export { updateCart , deleteFromCart };

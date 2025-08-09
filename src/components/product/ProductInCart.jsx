@@ -1,7 +1,7 @@
 import Rating from "./Rating";
 import Button from "../button/Button";
 import { CircleMinus, CirclePlus,Trash } from "lucide-react";
-import { updateCart } from "./updateCart";
+import { updateCart , deleteFromCart } from "./updateCart";
 
 export default function ProductInCart({ item ,cartItems , updateCartItems }){
 
@@ -15,7 +15,8 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
             quantity = item.quantity+1;
         }
 
-        updateCart(quantity,cartItems,item.product,true);
+        const updated = updateCart(quantity,cartItems,item.product,true);
+        updateCartItems(updated);
         
     }
 
@@ -31,6 +32,15 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
         const updated = updateCart(quantity,cartItems,item.product,true);
         updateCartItems(updated);
     }
+
+
+    //handles delete
+    function handleDelete(){
+        const updated = deleteFromCart(cartItems,item.id);
+        updateCartItems(updated);
+    }
+    
+
 
     return <div
         className="grid grid-cols-[2fr_1fr] gap-4 bg-mygray p-8 rounded-md"
@@ -71,6 +81,7 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
             {/* delete button */}
             <div className="bg-red-400 w-fit p-2 rounded-md stroke-white">
                 <Trash  
+                onClick={handleDelete}
                 className="stroke-white"
                 size={16} />
             </div>

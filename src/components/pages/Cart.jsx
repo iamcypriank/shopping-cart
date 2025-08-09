@@ -4,7 +4,6 @@ import ProductInCart from "../product/ProductInCart";
 
 export default function Cart(){
     const { cartItems , updateCartItems } = useOutletContext();
-    console.log(cartItems);
     return <>
         
         { cartItems.total==0 && 

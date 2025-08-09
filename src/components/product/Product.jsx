@@ -8,6 +8,7 @@ import { updateCart } from "./updateCart.js";
 export default function Product({ product , truncate , favorite, updateFavorite, cartItems, updateCartItems }){
     const [ quantity , setQuantity ] = useState(1);
     //checks if it is favorite product
+
     function checkFavorite(){
      if(!favorite) return false;
        const is =  favorite.find((item)=> item==product.id )
@@ -41,7 +42,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
 
     //handle Add to Cart
     function handleAddToCart(){
-        const updated = updateCart(quantity , cartItems , product, updateCartItems);
+        const updated = updateCart(quantity , cartItems , product);
         updateCartItems(updated);
         setQuantity(1);
         
