@@ -2,6 +2,7 @@ import Rating from "./Rating";
 import Button from "../button/Button";
 import { CircleMinus, CirclePlus,Trash } from "lucide-react";
 import { updateCart , deleteFromCart } from "./updateCart";
+import SimpleButton from "../button/SimpleButton";
 
 export default function ProductInCart({ item ,cartItems , updateCartItems }){
 
@@ -37,13 +38,14 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
     //handles delete
     function handleDelete(){
         const updated = deleteFromCart(cartItems,item.id);
+        console.log(updated);
         updateCartItems(updated);
     }
     
 
 
     return <div
-        className="grid grid-cols-[2fr_1fr] gap-4 bg-mygray p-8 rounded-md"
+        className="flex flex-col  gap-4 bg-mygray p-8 rounded-md"
         >
          <div className="flex gap-4">
         <div className=" flex items-center justify-center shrink-0 h-[100px] w-[100px] ">
@@ -60,30 +62,33 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
                 <p>Total : ${item.total} </p>
             </div>
         </div>
+
         <div className="flex justify-between items-center">
             {/* quantity */}
             <div className="flex  items-center gap-2">
-                <button 
+                <SimpleButton  
                 onClick={handleDecreament}>
                     <CircleMinus
                     size={16} 
                     />
-                </button>
+                </SimpleButton >
                 <p>{item.quantity}</p>
-                <button 
+                <SimpleButton 
                 onClick={handleIncreament}>
                     <CirclePlus 
                     size={16}
                     />
-                </button>
+                </SimpleButton >
             </div>
 
             {/* delete button */}
-            <div className="bg-red-400 w-fit p-2 rounded-md stroke-white">
-                <Trash  
+            <div >
+                <SimpleButton
+                className="bg-red-400 w-fit p-1 rounded-md stroke-white"
                 onClick={handleDelete}
+                ><Trash  
                 className="stroke-white"
-                size={16} />
+                size={16} /></SimpleButton>
             </div>
         </div>
     </div>

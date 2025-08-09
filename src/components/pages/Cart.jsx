@@ -1,6 +1,7 @@
 
 import { useOutletContext } from "react-router-dom"
 import ProductInCart from "../product/ProductInCart";
+import SimpleButton from "../button/SimpleButton";
 
 export default function Cart(){
     const { cartItems , updateCartItems } = useOutletContext();
@@ -12,7 +13,7 @@ export default function Cart(){
         >cart is empty</p></div>}
 
         { !cartItems.total==0 && <section 
-        className="my-8 px-4 grid grid-cols-[3fr_1fr] h-100  " >
+        className="my-8 gap-4 px-4 flex flex-col sm:grid sm:grid-cols-[3fr_1fr] h-100  " >
         <div className="flex flex-col gap-4">
         <h1 
         className="text-2xl font-bold"
@@ -26,9 +27,18 @@ export default function Cart(){
             />
         }) }
         </div> 
-        <div>
-            <h1>hello</h1>
-        </div> 
+        <div className="relative">
+        <div 
+        className="sticky top-20 flex flex-col gap-2 sm:my-12 p-4 border-2 border-myblack h-fit rounded-md">
+            <h2 
+            className="font-bold">Grand Total</h2>
+            <h2 
+            className="text-xl font-bold">${cartItems.total}</h2>
+            <SimpleButton
+            className="font-bold bg-mygreen py-[.5em] px-[1em] w-full text-myblack rounded-md"
+            ariaLabel="checkout-button" 
+            >Checkout</SimpleButton>
+        </div> </div>
     </section> }
     </>
 }

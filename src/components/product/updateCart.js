@@ -1,6 +1,6 @@
 //createItemForCart
 function createItem(quantity,product){
-    let total  = calcTotal(quantity,product.price)
+    let total  = parseFloat(calcTotal(quantity,product.price))
         return {
             quantity,
             total,
@@ -39,7 +39,8 @@ const updateCart = ( quantity , cartItems , product, inCart=false )=>{
     }
 
     const cartItem  = createItem(totalQuantity,product);
-    let totalCartValue = cartItem.total + cartItem.total;
+    
+    
 
 
     let newItem = true;
@@ -53,6 +54,13 @@ const updateCart = ( quantity , cartItems , product, inCart=false )=>{
 
     if(newItem) newCart=[...newCart,cartItem]
 
+
+    let totalCartValue = newCart.reduce((total,item)=>{
+        return total + item.total
+    },0);
+
+    totalCartValue = parseFloat(totalCartValue.toFixed(2));
+
     return {
         total : totalCartValue,
         cart : newCart
@@ -65,9 +73,11 @@ function deleteFromCart( cartItems, id){
        if(id!=item.id) return item;  
     })
 
-    const newTotal = updatedCart.reduce((total,item)=>{
-        return total + item.total;
+    let newTotal = updatedCart.reduce((total,item)=>{
+        return total +item.total;
     },0)
+
+    newTotal = parseFloat(newTotal.toFixed(2));
 
     return {
         total : newTotal,

@@ -3,6 +3,7 @@ import Rating from "./Rating";
 import { useState } from "react";
 import  Button  from "../button/Button.jsx";
 import { updateCart } from "./updateCart.js";
+import SimpleButton from "../button/SimpleButton.jsx";
 
 
 export default function Product({ product , truncate , favorite, updateFavorite, cartItems, updateCartItems }){
@@ -91,7 +92,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
         <div 
         className="flex gap-2 items-center">
 
-        <button 
+        <SimpleButton 
         onClick={(e)=>{
             e.preventDefault();
             decreaseQuantity();
@@ -99,7 +100,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
              <CircleMinus
              
              size={18} />
-        </button>
+        </SimpleButton >
 
 
         {/* quantity input */}
@@ -124,7 +125,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
             }}
             type="number"  />
             </div>
-            <button 
+            <SimpleButton 
             onClick={(e)=>{
                 e.preventDefault();
                 increaseQuantity();
@@ -133,7 +134,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
                 <CirclePlus 
                  
                 size={18} />
-            </button>
+            </SimpleButton >
         </div>
 
         {/* add to cart button */}
