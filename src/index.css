@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+
+@theme{
+  --font-inter : "Inter", sans-serif;
+  --color-mygreen: #B8FF65;
+  --color-myblack: #1E1E1E;
+  --color-mygray : #F4F4F4;
+  --color-mybg : #FFFFFF;
+
+}
+
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

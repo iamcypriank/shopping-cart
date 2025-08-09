@@ -1,0 +1,144 @@
+import { Heart, ShoppingCart, CirclePlus, CircleMinus } from "lucide-react";
+import Rating from "./Rating";
+import { useState } from "react";
+import  Button  from "../button/Button.jsx";
+import { updateCart } from "./updateCart.js";
+
+export default function ProductHorizontal({ product , truncate , favorite, updateFavorite, cartItems, updateCartItems }){
+
+    const [ quantity , setQuantity ] = useState(1);
+    //checks if it is favorite product
+    function checkFavorite(){
+     if(!favorite) return false;
+       const is =  favorite.find((item)=> item==product.id )
+       if(is) return true;
+       return false;
+    }
+
+
+    //handles fav button
+    function handleFavorite(){
+        if(checkFavorite()){
+            const updated = favorite.filter((item)=> product.id!=item )
+            updateFavorite(updated)
+        }else{ 
+            updateFavorite([...favorite,product.id])
+        }
+    }
+
+    //quantity handlers
+    function increaseQuantity(){
+       if(quantity<20) setQuantity(prev => prev+1);
+       else setQuantity(20)
+    }
+
+    function decreaseQuantity(){
+        if(quantity>1) setQuantity(prev => prev-1);
+       else setQuantity(1)
+    }
+
+
+
+    //handle Add to Cart
+    function handleAddToCart(){
+        const updated = updateCart(quantity , cartItems , product);
+        setQuantity(1);
+        updateCartItems(updated);
+
+    }
+
+
+
+    return <>
+
+        {/* favorite button */}
+        <div 
+            className="self-end"
+            ><button onClick={handleFavorite}><Heart className={`${checkFavorite() ? "fill-red-400" : "" }`} color={ checkFavorite() ? '' : "#1E1E1E"} /></button>
+        </div>
+
+        {/* product image */}
+        <img 
+        className=" self-center w-[200px] h-[200px]"
+        src={product.image} alt="" />
+
+        {/* product-info */}
+        <div className="flex flex-col gap-2">
+        <h2 
+        className={`${truncate ? 'truncate w-75' : ''} font-bold `}>{product.title}</h2>
+        
+
+        {/* rating */}
+        <div 
+        className="flex"
+        ><Rating rate={product.rating.rate} /></div>
+        
+        {/* price */}
+        <h2 
+        className="text-xl"
+        >${product.price}</h2>
+        </div>
+        
+        <form 
+        onSubmit={(e)=>{
+            e.preventDefault();
+            handleAddToCart();
+        }}
+        className="flex gap-4 ">
+
+        {/* cart item quantity */}
+        <div 
+        className="flex gap-2 items-center">
+
+        <button 
+        onClick={(e)=>{
+            e.preventDefault();
+            decreaseQuantity();
+        }}>
+             <CircleMinus
+             
+             size={18} />
+        </button>
+
+        <div>
+        <input
+            className="bg-white  w-10 text-center" 
+            value={quantity}
+            onChange={(e)=>{
+                const value = e.target.value;
+                 setQuantity(value);
+                
+            }}
+            onBlur={(e)=>{
+                const value = e.target.value;
+                if(value>20){
+                    setQuantity(20);
+                }else if(value<1){
+                    setQuantity(1);
+                }else{
+                    setQuantity(value);
+                }
+            }}
+            type="number"  />
+            </div>
+            <button 
+            onClick={(e)=>{
+                e.preventDefault();
+                increaseQuantity();
+            }}
+            >
+                <CirclePlus 
+                 
+                size={18} />
+            </button>
+        </div>
+
+        {/* add to cart button */}
+        <div>
+            <Button type="submit">Add to Cart</Button>
+        </div> 
+
+        </form>
+
+    </>
+}
