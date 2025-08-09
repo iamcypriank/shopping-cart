@@ -1,7 +1,6 @@
 //createItemForCart
-const createItem = (quantity,product)=>{
-    let total  = quantity * product.price;
-    total = total.toFixed(2);
+function createItem(quantity,product){
+    let total  = calcTotal(quantity,product.price)
         return {
             quantity,
             total,
@@ -10,39 +9,60 @@ const createItem = (quantity,product)=>{
     }
 }
 
-const updateCart = ( quantity , cartItems , product , inCart=false )=>{
+
+//calculates total value of a product in cart
+function calcTotal(quantity , price){
+    let total  = quantity * price;
+    total = total.toFixed(2);
+    return total;
+}
+
+
+
+const updateCart = ( quantity , cartItems , product, inCart=false )=>{
+    
+    //determines cart quantity
     let totalQuantity=quantity;
-    const prev = cartItems.cart.find((item)=>{
+
+    //check if similar item is already in cart
+    let prev = cartItems.cart.find((item)=>{
         return item.id==product.id;
      })
 
-
+    //checks how much is already in the cart - (this logic doesnt apply if in cart page) 
     if(!inCart){
         if(prev) {
-        if((prev.quantity+quantity)>20){
-            totalQuantity=20;
-        }else{
-            totalQuantity +=prev.quantity;
+            if((prev.quantity+quantity)>20){
+                totalQuantity=20;
+            }else{
+                totalQuantity +=prev.quantity;
+            }
+        } 
+    }
+
+    const cartItem  = createItem(totalQuantity,product);
+    let totalCartValue = cartItem.total + cartItem.total;
+
+
+    let newItem = true;
+    let newCart = cartItems.cart.map((item)=>{
+        if(item.id==product.id){
+            newItem=false;
+            return cartItem;
         }
-    } 
+        return item;
+    })
+
+    if(newItem) newCart=[...newCart,cartItem]
+
+    return {
+        total : totalCartValue,
+        cart : newCart
     }
         
-        const cartItem = createItem(totalQuantity,product);
-        
-        let updatedCart = cartItems.cart.filter((item)=>{
-            return item.id!=product.id;
-        })
-        updatedCart = [...updatedCart,cartItem];
-        let totalCartValue = updatedCart.reduce((total,item)=>{
-            return total+item.total;
-        },0)
-        
-        
-
-        return {
-            total : totalCartValue,
-            cart : updatedCart
-        }
 }
+
+
+
 
 export { updateCart };

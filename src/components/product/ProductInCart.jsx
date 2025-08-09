@@ -15,8 +15,8 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
             quantity = item.quantity+1;
         }
 
-        const updated = updateCart(quantity,cartItems,item.product,true);
-        updateCartItems(updated);
+        updateCart(quantity,cartItems,item.product,true);
+        
     }
 
     // handles decreament
@@ -34,7 +34,6 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
 
     return <div
         className="grid grid-cols-[2fr_1fr] gap-4 bg-mygray p-8 rounded-md"
-        key={item.product.id}
         >
          <div className="flex gap-4">
         <div className=" flex items-center justify-center shrink-0 h-[100px] w-[100px] ">

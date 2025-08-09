@@ -4,6 +4,7 @@ import ProductInCart from "../product/ProductInCart";
 
 export default function Cart(){
     const { cartItems , updateCartItems } = useOutletContext();
+    console.log(cartItems);
     return <>
         
         { cartItems.total==0 && 
@@ -18,11 +19,12 @@ export default function Cart(){
         className="text-2xl font-bold"
         >Your Cart</h1>
         { cartItems.cart.map(( item )=>{
-            return <div key={item.product.id}><ProductInCart 
+            return <ProductInCart 
+            key={item.product.id}
             cartItems={cartItems}
             updateCartItems={updateCartItems}
             item={item}
-            /></div>
+            />
         }) }
         </div> 
         <div>

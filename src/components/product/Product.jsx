@@ -41,9 +41,10 @@ export default function Product({ product , truncate , favorite, updateFavorite,
 
     //handle Add to Cart
     function handleAddToCart(){
-        const updated = updateCart(quantity , cartItems , product);
-        setQuantity(1);
+        const updated = updateCart(quantity , cartItems , product, updateCartItems);
         updateCartItems(updated);
+        setQuantity(1);
+        
 
     }
 

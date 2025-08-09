@@ -11,14 +11,11 @@ function App() {
 
   const [ favorite , updateFavorite ] = useState([])
 
-  let count = 0;
-  count = cartItems.cart.reduce((total,item)=>{
-    return total+item.quantity;
-  },0)
+
 
   return (
-    <div className="relative">
-    <Header count={count} cartItems={cartItems} />
+    <div >
+    <Header  cartItems={cartItems} />
     <Outlet context={{ cartItems , updateCartItems, favorite , updateFavorite }}/>
     </div>
   )
