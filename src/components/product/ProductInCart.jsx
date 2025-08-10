@@ -59,7 +59,7 @@ export default function ProductInCart({ item ,cartItems , updateCartItems }){
                     <Rating rate={item.product.rating.rate}/>
                 </div>
                 <h2 className="text-xl">${item.product.price}</h2>
-                <p>Total : ${item.total} </p>
+                <p className="font-bold">Total : ${item.total} </p>
             </div>
         </div>
 
