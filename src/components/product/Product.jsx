@@ -4,7 +4,7 @@ import { useState } from "react";
 import  Button  from "../button/Button.jsx";
 import { updateCart } from "./updateCart.js";
 import SimpleButton from "../button/SimpleButton.jsx";
-
+import { Link } from "react-router-dom";
 
 export default function Product({ product , truncate , favorite, updateFavorite, cartItems, updateCartItems }){
     const [ quantity , setQuantity ] = useState(1);
@@ -40,6 +40,16 @@ export default function Product({ product , truncate , favorite, updateFavorite,
     }
 
 
+    function slugify(title) {
+        return title
+            .toLowerCase() // lowercase everything
+            .trim() // remove whitespace from start/end
+            .replace(/[^a-z0-9\s-]/g, '') // remove special characters except spaces/hyphens
+            .replace(/\s+/g, '-') // replace spaces with hyphens
+            .replace(/-+/g, '-'); // collapse multiple hyphens
+        }
+
+
 
     //handle Add to Cart
     function handleAddToCart(){
@@ -50,8 +60,12 @@ export default function Product({ product , truncate , favorite, updateFavorite,
 
     }
 
+    const url = `${product.id}-${slugify(product.title)}`
 
-    return <>
+    //for dynamic navigatio
+
+
+    return <div className="flex flex-col items-center" >
 
         {/* favorite button */}
         <div 
@@ -61,13 +75,13 @@ export default function Product({ product , truncate , favorite, updateFavorite,
 
         {/* product image */}
         <img 
-        className=" self-center w-[200px] h-[200px]"
+        className="self-center w-[200px] h-[200px]"
         src={product.image} alt="" />
 
         {/* product-info */}
-        <div className="flex flex-col gap-2">
+        <div className="mt-2 flex flex-col gap-2">
         <h2 
-        className={`${truncate ? 'truncate w-75' : ''} font-bold `}>{product.title}</h2>
+        className={`${truncate ? 'truncate w-75' : ''} font-bold `}><Link to={`/product/${url}`} >{product.title}</Link></h2>
         
 
         {/* rating */}
@@ -123,7 +137,7 @@ export default function Product({ product , truncate , favorite, updateFavorite,
                     setQuantity(value);
                 }
             }}
-            type="number"  />
+            tborder-ype="number"  />
             </div>
             <SimpleButton 
             onClick={(e)=>{
@@ -145,5 +159,5 @@ export default function Product({ product , truncate , favorite, updateFavorite,
 
         </form>
 
-    </>
+    </div>
 }

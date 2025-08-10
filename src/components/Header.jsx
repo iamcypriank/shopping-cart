@@ -24,7 +24,7 @@ export default function Header(){
 
             <Link 
             className="hover:text-mygreen active:text-mygreen"
-            to="/">Shop</Link>
+            to="/shop">Shop</Link>
 
             <Link
             to="/"
